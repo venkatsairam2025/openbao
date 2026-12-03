@@ -164,6 +164,10 @@ jobs:
           push: true
           tags: ${{ join(fromJSON(steps.tags.outputs.tags), ',') }}
           target: ${{ matrix.distro.target }}
+          # GitHub limits restores to the current ref and eligible branch caches.
+          # Each distribution keeps its own cache.
+          cache-from: type=gha,scope=release-${{ matrix.distro.name }}
+          cache-to: type=gha,scope=release-${{ matrix.distro.name }},mode=max,ignore-error=true
           platforms: ${{ join(matrix.distro.platforms, ',') }}
           outputs: type=registry,rewrite-timestamp=true
           build-args: SOURCE_DATE_EPOCH=${{ steps.info.outputs.epoch }}
